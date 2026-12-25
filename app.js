@@ -94,6 +94,11 @@
       ${me.m <= 2 && me.kYear < me.y ? `<p class="note">九星気学の一年は立春から始まるため、${me.kYear}年の生まれとして見ています。</p>` : ''}${boundaryNote(me)}`;
   }
 
+  function showFamous() {
+    $('famous').innerHTML = `<p class="note">${me.m}月${me.d}日生まれの有名人です。</p><ul class="famous">${BIRTHDAYS[`${me.m}-${me.d}`].map(([name, job, year]) =>
+      `<li><b>${esc(name)}</b><span>${esc(job)}</span><span>${year}年生まれ</span></li>`).join('')}</ul>`;
+  }
+
   function showYear() {
     const r = Kyusei.yearReading(me.honmei, shownYear), p = PALACES[r.palace];
     const a = Kyusei.setsuiri(shownYear, 2);
@@ -148,7 +153,7 @@
     me = p;
     document.documentElement.style.setProperty('--accent', STARS[me.honmei].color);
     $('result').hidden = false;
-    showStar(); showView('now');
+    showStar(); showFamous(); showView('now');
     $('matchResult').innerHTML = '';
     $('star').focus({ preventScroll: true });
     $('star').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });

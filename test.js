@@ -42,6 +42,14 @@ for (let y = 1990; y < 2060; y++) {
   assert.ok(c.every(m => m.calYear === y && m.from.year === y));
   assert.deepStrictEqual(c[0], K.monthReadings(4, y - 1)[11]);
 }
+// 366日すべてに、重なりのない有名人が3人いる
+const B = require('./birthdays.js');
+for (let m = 1; m <= 12; m++) for (let d = 1; d <= new Date(2024, m, 0).getDate(); d++) {
+  const list = B[`${m}-${d}`];
+  assert.strictEqual(new Set(list.map(p => p[0])).size, 3, `${m}/${d}`);
+  assert.ok(list.every(p => p[0] && p[1] && p[2] > 0));
+}
+assert.strictEqual(Object.keys(B).length, 366);
 const close = [];
 for (let y = 1900; y <= 2060; y++) for (let m = 1; m <= 12; m++) { const s = K.setsuiri(y, m), t = s.hour * 60 + s.minute; if (t < 2 || t > 1437) close.push(`${y}/${m}/${s.day} ${s.hour}:${s.minute}`); }
 console.log('すべて合格。日付の境目に近い節入り:', close.join(', ') || 'なし');

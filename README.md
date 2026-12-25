@@ -5,6 +5,7 @@
 - 本命星と性格、向いている仕事・投資（占いとしての性格診断で、投資の助言ではありません）
 - 現在の年と翌年の運気（月別の運気グラフ・吉方位つき）
 - 月ごとの運気
+- 同じ誕生日の有名人（3人）
 - 相手との相性
 
 公開ページ: https://matsunokaikei.github.io/kyusei-kigaku/
@@ -22,5 +23,6 @@
 - `index.html` / `style.css` / `app.js`: 画面
 - `kyusei.js`: 計算
 - `data.js`: 文章
+- `birthdays.js`: 誕生日ごとの有名人（ウィキデータとウィキペディア日本語版で日付が一致した人。2026年12月時点）
 - `matsunyan.svg`: 占い師姿のまつにゃん
 - `test.js`: 計算の確認（`node test.js`）

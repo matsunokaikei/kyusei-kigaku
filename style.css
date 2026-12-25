@@ -70,3 +70,7 @@ footer { color:var(--sub); font-size:14px; padding-top:40px; padding-bottom:40px
 .fit { margin-top:14px; border-bottom:1px solid var(--line); }
 @media (min-width:641px) { .fit { grid-template-columns:9em 1fr; } }
 @media (max-width:640px) { .fit { grid-template-columns:1fr; } .fit dt { padding-bottom:0; } .fit dd { border-top:0; padding-top:2px; } }
+.famous { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
+.famous li { background:var(--panel); border-radius:6px; padding:14px 16px; line-height:1.6; }
+.famous b { display:block; font-size:18px; } .famous span { display:block; color:var(--sub); font-size:14px; }
+@media (max-width:640px) { .famous { grid-template-columns:1fr; } }
