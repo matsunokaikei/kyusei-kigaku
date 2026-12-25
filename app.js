@@ -51,12 +51,11 @@
     return `<p class="warn"><b>${names.join('・')}</b>が重なる${unit}です。${why}大事なことは確認を重ねましょう。</p>`;
   }
 
-  // 節入り当日の生まれは、時刻によって星が変わることがある
+  // 立春当日の生まれは、時刻によって本命星が変わることがある
   function boundaryNote(p) {
     const s = Kyusei.setsuiri(p.y, p.m);
-    if (s.day !== p.d) return '';
-    const what = p.m === 2 ? '本命星と月命星' : '月命星';
-    return `<p class="note">この日は節の変わり目です（${s.hour}時${String(s.minute).padStart(2, '0')}分ごろ）。それより前の時刻に生まれた方は、${what}が一つ前の期間の星になる場合があります。</p>`;
+    if (p.m !== 2 || s.day !== p.d) return '';
+    return `<p class="note">この日は立春です（${s.hour}時${String(s.minute).padStart(2, '0')}分ごろ）。それより前の時刻に生まれた方は、本命星が前の年の星になる場合があります。</p>`;
   }
 
   // 月別の運気グラフ（横軸が月、縦軸が運気）。幅に合わせて描くので文字は縮まない
@@ -88,8 +87,10 @@
     const s = STARS[me.honmei];
     $('star').innerHTML = `<p class="starsub">あなたの本命星</p><p class="starname">${s.name}</p>
       <p><b>${s.keyword}</b>。「${s.sign}」にたとえられる星です。${s.good}</p>
-      <p>${s.care}</p><p>向いている仕事：${s.work}</p>
-      <p>月命星（内面を表す星）：${STARS[me.getsumei].name}</p>
+      <p>${s.care}</p>
+      <dl class="fit"><dt>向いている仕事</dt><dd><p><b>${s.work.type}</b></p><p>${s.work.jobs}</p></dd>
+      <dt>向いている投資</dt><dd><p><b>${s.invest.type}</b></p><p>${s.invest.text}</p><p><b>気をつけること：</b>${s.invest.care}</p>
+      <p class="note">占いとしての性格診断で、投資の助言や勧誘ではありません。投資には元本割れの恐れがあります。ご自身の判断でお願いします。</p></dd></dl>
       ${me.m <= 2 && me.kYear < me.y ? `<p class="note">九星気学の一年は立春から始まるため、${me.kYear}年の生まれとして見ています。</p>` : ''}${boundaryNote(me)}`;
   }
 
@@ -135,7 +136,7 @@
     const el = n => `${STARS[n].name}（${Kyusei.ELEMENT[n]}）`;
     $('matchResult').innerHTML = `<div class="matchbox"><div class="pair"><div>あなた<strong>${el(me.honmei)}</strong></div><div>${esc(name)}<strong>${el(you.honmei)}</strong></div></div>
       <div class="points">${c.score}<small>点</small></div><h3>${fill(t.head)}</h3><p>${fill(t.text)}${SUB_TEXT[c.sub]}</p>
-      <dl><dt>星の関係</dt><dd>本命星は${t.name}、月命星は${RELATIONS[c.sub].name}</dd><dt>恋愛・家庭</dt><dd>${fill(t.love)}</dd><dt>仕事</dt><dd>${fill(t.work)}</dd><dt>仲よくするコツ</dt><dd>${fill(t.tip)}</dd></dl>${boundaryNote(you)}</div>`;
+      <dl><dt>星の関係</dt><dd>本命星どうしが「${t.name}」の関係</dd><dt>恋愛・家庭</dt><dd>${fill(t.love)}</dd><dt>仕事</dt><dd>${fill(t.work)}</dd><dt>仲よくするコツ</dt><dd>${fill(t.tip)}</dd></dl>${boundaryNote(you)}</div>`;
   }
 
   dateFields($('self'), 'self');
