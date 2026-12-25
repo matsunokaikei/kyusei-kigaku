@@ -41,6 +41,7 @@
 
   const bar = n => `<span class="bar" aria-hidden="true">${[1,2,3,4,5].map(i => `<i class="${i <= n ? 'f' : ''}"></i>`).join('')}</span>`;
   const level = r => `<div class="level">${bar(r.score)}<span>${SCORE_LABEL[r.score]}（5段階の${r.score}）</span></div>`;
+  const paras = list => list.map((t, i) => `<p>${i === 2 ? '<b>気をつけること：</b>' : ''}${t}</p>`).join('');
   const dirs = list => list.length ? list.map(p => PALACES[p].dir).join('、') : 'なし';
   function warning(r, unit) {
     const names = [r.anken && '暗剣殺', r.ha && (unit === '年' ? '歳破' : '月破')].filter(Boolean);
@@ -57,24 +58,30 @@
     return `<p class="note">この日は節の変わり目です（${s.hour}時${String(s.minute).padStart(2, '0')}分ごろ）。それより前の時刻に生まれた方は、${what}が一つ前の期間の星になる場合があります。</p>`;
   }
 
-  // 南を上にした方位盤
-  function board(r) {
-    const order = [9, 2, 7, 6, 1, 8, 3, 4], C = 170, pt = (rad, deg) => [C + rad * Math.sin(deg * Math.PI / 180), C - rad * Math.cos(deg * Math.PI / 180)];
-    let out = '';
-    order.forEach((p, i) => {
-      const a = i * 45, corners = [pt(52, a - 22.5), pt(142, a - 22.5), pt(142, a + 22.5), pt(52, a + 22.5)];
-      const mine = p === r.palace, on = mine ? ' on' : '', [x, y] = pt(98, a), [dx, dy] = pt(151, a);
-      const marks = [r.bad.goou === p && '五黄殺', r.bad.anken === p && '暗剣殺', r.bad.ha === p && '歳破'].filter(Boolean);
-      const small = marks.length ? marks : r.lucky.includes(p) ? ['吉'] : [];
-      out += `<path class="${mine ? 'me' : ''}" d="M${corners.map(c => c.map(n => n.toFixed(1)).join(' ')).join('L')}Z"/>`
-        + `<text class="st${on}" x="${x}" y="${y + (small.length ? 0 : 6)}">${STARS[Kyusei.starAt(p, r.center)].name.slice(0, 2)}</text>`
-        + small.map((t, k) => `<text class="${on}" x="${x}" y="${y + 16 + k * 13}">${t}</text>`).join('')
-        + `<text class="dir" x="${dx}" y="${dy + 5}">${PALACES[p].dir}</text>`;
+  // 月別の運気グラフ（横軸が月、縦軸が運気）。幅に合わせて描くので文字は縮まない
+  let chartMonths = [], picked = 0;
+  const isNow = m => m.calYear === todayCalYear && m.month === today.month;
+  function drawChart() {
+    const W = $('chart') ? $('chart').clientWidth : 0;
+    if (!W || !chartMonths.length) return;
+    const L = W > 480 ? 70 : 62, R = W > 480 ? 8 : 0, T = 14, STEP = 42, B = T + STEP * 4 + 16, H = B + 30, col = (W - L - R) / 12;
+    const x = i => L + col * (i + 0.5), y = n => T + STEP * (5 - n);
+    let out = `<rect class="pick" x="${L + col * picked}" y="2" width="${col}" height="${H - 2}" rx="4"/>`;
+    for (let n = 5; n >= 1; n--) out += `<line class="grid" x1="${L}" x2="${W - R}" y1="${y(n)}" y2="${y(n)}"/><text class="lv" x="0" y="${y(n) + 4}">${SCORE_LABEL[n]}</text>`;
+    out += `<polyline points="${chartMonths.map((m, i) => `${x(i)},${y(m.score)}`).join(' ')}"/>`;
+    chartMonths.forEach((m, i) => {
+      out += `<circle cx="${x(i)}" cy="${y(m.score)}" r="${i === picked ? 7 : 5}"/>`
+        + `<text class="mo${isNow(m) ? ' cur' : ''}" x="${x(i)}" y="${B + 18}">${m.month}${W > 480 ? '月' : ''}</text>`
+        + `<rect class="hit" data-i="${i}" x="${L + col * i}" y="0" width="${col}" height="${H}"/>`;
     });
-    const mid = Array.from({ length: 8 }, (_, i) => pt(52, i * 45 - 22.5).map(n => n.toFixed(1)).join(' ')).join('L'), c = r.palace === 5;
-    out += `<path class="${c ? 'me' : ''}" d="M${mid}Z"/><text class="st${c ? ' on' : ''}" x="${C}" y="${C + 6}">${STARS[r.center].name.slice(0, 2)}</text>`;
-    return `<svg class="board" viewBox="0 0 340 340" role="img" aria-label="${r.year}年の方位盤。あなたの星は${PALACES[r.palace].dir}にあります">${out}</svg>`;
+    $('chart').innerHTML = `<svg width="${W}" height="${H}" role="img" aria-label="${shownYear}年の月別の運気。${chartMonths.map(m => `${m.month}月 ${SCORE_LABEL[m.score]}`).join('、')}">${out}</svg>`;
+    const m = chartMonths[picked];
+    $('chartNote').innerHTML = `<b>${m.month}月${isNow(m) ? '（今月）' : ''}：${SCORE_LABEL[m.score]}</b>　${PALACES[m.palace].theme}`;
   }
+  const pick = e => {
+    const hit = e.target.closest('[data-i]');
+    if (hit && Number(hit.dataset.i) !== picked) { picked = Number(hit.dataset.i); drawChart(); }
+  };
 
   function showStar() {
     const s = STARS[me.honmei];
@@ -87,21 +94,25 @@
 
   function showYear() {
     const r = Kyusei.yearReading(me.honmei, shownYear), p = PALACES[r.palace];
-    const a = Kyusei.setsuiri(shownYear, 2), b = Kyusei.setsuiri(shownYear + 1, 2);
+    const a = Kyusei.setsuiri(shownYear, 2);
     // 立春の前は、まだ前の年の運気が続いている
     const old = PALACES[Kyusei.yearReading(me.honmei, today.year).palace];
     const carry = shownYear === TODAY.y && today.year < TODAY.y
       ? `<p><b>今は2月${a.day - 1}日まで、${today.year}年の「${old.theme}」の運気が続いています。</b></p>` : '';
-    $('year').innerHTML = `<div class="yearhead"><div><h3>${shownYear}年は「${p.theme}」の年</h3>${level(r)}
-      <p>${p.year}</p>${warning(r, '年')}
-      <p class="note">${p.name}（${p.dir}）に入る年です。期間は${shownYear}年2月${a.day}日から${shownYear + 1}年2月${b.day - 1}日まで。</p>${carry}</div>${board(r)}</div>
-      <dl><dt>仕事</dt><dd>${p.work}</dd><dt>お金</dt><dd>${p.money}</dd><dt>人間関係</dt><dd>${p.people}</dd><dt>健康</dt><dd>${p.body}</dd><dt>吉方位</dt><dd>${dirs(r.lucky)}</dd></dl>`;
-    $('months').innerHTML = Kyusei.calendarMonths(me.honmei, shownYear).map(m => {
-      const q = PALACES[m.palace], cur = m.calYear === todayCalYear && m.month === today.month;
+    $('year').innerHTML = `<h3>${shownYear}年は「${p.theme}」の年</h3>${level(r)}
+      <p>${p.year}</p>${warning(r, '年')}${carry}
+      <h4>${shownYear}年の月別の運気</h4><div id="chart"></div><p id="chartNote"></p>
+      <dl><dt>仕事</dt><dd>${paras(YEAR_DETAIL[r.palace].work)}</dd><dt>お金</dt><dd>${paras(YEAR_DETAIL[r.palace].money)}</dd><dt>人間関係</dt><dd>${p.people}</dd><dt>健康</dt><dd>${p.body}</dd><dt>吉方位</dt><dd>${dirs(r.lucky)}</dd></dl>`;
+    chartMonths = Kyusei.calendarMonths(me.honmei, shownYear);
+    picked = Math.max(0, chartMonths.findIndex(isNow));
+    drawChart();
+    $('months').innerHTML = chartMonths.map(m => {
+      const q = PALACES[m.palace], cur = isNow(m);
       return `<details class="${cur ? 'now' : ''}"${cur ? ' open' : ''}><summary><span><b>${m.month}月</b>${cur ? '<span class="tag">今月</span>' : ''}</span>
         <span class="span">${m.from.month}/${m.from.day}〜${m.to.month}/${m.to.day}</span><span class="th">${q.theme}</span>
         <span role="img" aria-label="5段階の${m.score}">${bar(m.score)}</span></summary>
         <div class="body"><p><b>${SCORE_LABEL[m.score]}。</b>${q.month}</p>${warning(m, '月')}
+        <p>仕事：${q.work}</p><p>お金：${q.money}</p>
         <p>おすすめの行動：${q.tip}</p><p>吉方位：${dirs(m.lucky)}</p></div></details>`;
     }).join('');
   }
@@ -134,12 +145,15 @@
     if (!p) return;
     me = p;
     document.documentElement.style.setProperty('--accent', STARS[me.honmei].color);
+    $('result').hidden = false;
     showStar(); showView('now');
     $('matchResult').innerHTML = '';
-    $('result').hidden = false;
     $('star').focus({ preventScroll: true });
     $('star').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   });
+  $('year').addEventListener('pointerover', pick);
+  $('year').addEventListener('click', pick);
+  addEventListener('resize', drawChart);
   $('tabs').addEventListener('click', e => {
     const b = e.target.closest('button');
     if (!b) return;
