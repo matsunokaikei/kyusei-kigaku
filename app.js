@@ -12,7 +12,8 @@
     const eras = [['令和', 2019], ['平成', 1989], ['昭和', 1926], ['大正', 1912], ['明治', 1868]];
     const label = ([n, s]) => n + (y === s ? '元' : y - s + 1) + '年';
     const i = eras.findIndex(e => y >= e[1]);
-    return y === eras[i][1] ? `${label(eras[i + 1])}・${label(eras[i])}` : label(eras[i]);
+    const short = e => label(e).replace(/^(.).(.+)年$/, '$1$2'); // 欄に収まるよう「昭64・平元」とする
+    return y === eras[i][1] ? `${short(eras[i + 1])}・${short(eras[i])}` : label(eras[i]);
   }
 
   function dateFields(box, id) {
