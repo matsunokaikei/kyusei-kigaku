@@ -124,6 +124,9 @@ const Kyusei = (() => {
     });
   }
 
+  // 暦どおりの1月〜12月。1月は気学では前年の最後の月なので、前年の盤から取る
+  const calendarMonths = (star, y) => [monthReadings(star, y - 1)[11], ...monthReadings(star, y).slice(0, 11)];
+
   // 相性：本命星7割・月命星3割
   const REL_SCORE = { same: 75, peer: 82, gives: 92, receives: 92, controls: 50, controlled: 50 };
   function compatibility(a, b) {
@@ -132,6 +135,6 @@ const Kyusei = (() => {
   }
 
   return { setsuiri, kigakuDate, yearStar, monthStar, starsOf, palaceOf, starAt, badPalaces, relation,
-    yearReading, monthReadings, compatibility, sunLongitude, branchOfYear, ELEMENT };
+    yearReading, monthReadings, calendarMonths, compatibility, sunLongitude, branchOfYear, ELEMENT };
 })();
 if (typeof module !== 'undefined') module.exports = Kyusei;

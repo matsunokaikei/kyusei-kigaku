@@ -35,6 +35,13 @@ for (let i = 1; i <= 9; i++) for (let j = 1; j <= 9; j++) {
 }
 // すべての年で月の期間に切れ目がない
 for (let y = 1990; y < 2060; y++) assert.strictEqual(K.monthReadings(1, y).length, 12);
+// 暦の1月〜12月が順に並び、1月は前年の最後の月と同じ
+for (let y = 1990; y < 2060; y++) {
+  const c = K.calendarMonths(4, y);
+  assert.deepStrictEqual(c.map(m => m.month), [1,2,3,4,5,6,7,8,9,10,11,12]);
+  assert.ok(c.every(m => m.calYear === y && m.from.year === y));
+  assert.deepStrictEqual(c[0], K.monthReadings(4, y - 1)[11]);
+}
 const close = [];
 for (let y = 1900; y <= 2060; y++) for (let m = 1; m <= 12; m++) { const s = K.setsuiri(y, m), t = s.hour * 60 + s.minute; if (t < 2 || t > 1437) close.push(`${y}/${m}/${s.day} ${s.hour}:${s.minute}`); }
 console.log('すべて合格。日付の境目に近い節入り:', close.join(', ') || 'なし');

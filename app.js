@@ -4,7 +4,8 @@
   const now = new Date();
   const TODAY = { y: now.getFullYear(), m: now.getMonth() + 1, d: now.getDate() };
   const today = Kyusei.kigakuDate(TODAY.y, TODAY.m, TODAY.d);
-  let me = null, shownYear = today.year, view = 'now';
+  const todayCalYear = today.month === 1 ? today.year + 1 : today.year;
+  let me = null, shownYear = TODAY.y, view = 'now';
 
   // 和暦（年の途中で改元した年は両方を示す）
   function wareki(y) {
@@ -87,12 +88,16 @@
   function showYear() {
     const r = Kyusei.yearReading(me.honmei, shownYear), p = PALACES[r.palace];
     const a = Kyusei.setsuiri(shownYear, 2), b = Kyusei.setsuiri(shownYear + 1, 2);
+    // 立春の前は、まだ前の年の運気が続いている
+    const old = PALACES[Kyusei.yearReading(me.honmei, today.year).palace];
+    const carry = shownYear === TODAY.y && today.year < TODAY.y
+      ? `<p><b>今は2月${a.day - 1}日まで、${today.year}年の「${old.theme}」の運気が続いています。</b></p>` : '';
     $('year').innerHTML = `<div class="yearhead"><div><h3>${shownYear}年は「${p.theme}」の年</h3>${level(r)}
       <p>${p.year}</p>${warning(r, '年')}
-      <p class="note">${p.name}（${p.dir}）に入る年です。期間は${shownYear}年2月${a.day}日から${shownYear + 1}年2月${b.day - 1}日まで。</p></div>${board(r)}</div>
+      <p class="note">${p.name}（${p.dir}）に入る年です。期間は${shownYear}年2月${a.day}日から${shownYear + 1}年2月${b.day - 1}日まで。</p>${carry}</div>${board(r)}</div>
       <dl><dt>仕事</dt><dd>${p.work}</dd><dt>お金</dt><dd>${p.money}</dd><dt>人間関係</dt><dd>${p.people}</dd><dt>健康</dt><dd>${p.body}</dd><dt>吉方位</dt><dd>${dirs(r.lucky)}</dd></dl>`;
-    $('months').innerHTML = Kyusei.monthReadings(me.honmei, shownYear).map(m => {
-      const q = PALACES[m.palace], cur = shownYear === today.year && m.month === today.month;
+    $('months').innerHTML = Kyusei.calendarMonths(me.honmei, shownYear).map(m => {
+      const q = PALACES[m.palace], cur = m.calYear === todayCalYear && m.month === today.month;
       return `<details class="${cur ? 'now' : ''}"${cur ? ' open' : ''}><summary><span><b>${m.month}月</b>${cur ? '<span class="tag">今月</span>' : ''}</span>
         <span class="span">${m.from.month}/${m.from.day}〜${m.to.month}/${m.to.day}</span><span class="th">${q.theme}</span>
         <span role="img" aria-label="5段階の${m.score}">${bar(m.score)}</span></summary>
@@ -104,12 +109,12 @@
   // 見出し（現在の年・翌年・相性）の切り替え
   function showView(v) {
     view = v;
-    const tabs = [['now', '現在の年', `${today.year}年`], ['next', '翌年', `${today.year + 1}年`], ['match', '相性', '相手と比べる']];
+    const tabs = [['now', '現在の年', `${TODAY.y}年`], ['next', '翌年', `${TODAY.y + 1}年`], ['match', '相性', '相手と比べる']];
     $('tabs').innerHTML = tabs.map(([k, t, s]) =>
       `<button type="button" data-view="${k}" aria-pressed="${k === view}">${t}<small>${s}</small></button>`).join('');
     $('fortune').hidden = view === 'match';
     $('match').hidden = view !== 'match';
-    if (view !== 'match') { shownYear = today.year + (view === 'next' ? 1 : 0); showYear(); }
+    if (view !== 'match') { shownYear = TODAY.y + (view === 'next' ? 1 : 0); showYear(); }
   }
 
   function showMatch(you, name) {
