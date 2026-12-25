@@ -1,4 +1,4 @@
-# 九星気学アプリ
+# まつにゃんの九星気学
 
 生年月日を選ぶと、次のことがわかります。
 
@@ -22,4 +22,5 @@
 - `index.html` / `style.css` / `app.js`: 画面
 - `kyusei.js`: 計算
 - `data.js`: 文章
+- `matsunyan.svg`: 占い師姿のまつにゃん
 - `test.js`: 計算の確認（`node test.js`）

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="28 -22 354 472" stroke-linejoin="round" stroke-linecap="round">
+ <defs>
+  <radialGradient id="ball" cx=".36" cy=".3" r=".8"><stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#bfe3f5"/><stop offset="1" stop-color="#6f8fd6"/></radialGradient>
+  <clipPath id="hc"><path d="M205 62C290 62 344 112 344 172C344 232 284 266 205 266C126 266 66 232 66 172C66 112 120 62 205 62Z"/></clipPath>
+ </defs>
+ <!-- ローブ -->
+ <path d="M118 244C74 296 56 376 62 440L348 440C354 376 336 296 292 244Z" fill="#5b3a8c" stroke="#4a3428" stroke-width="6"/>
+ <path d="M150 256Q205 318 260 256L278 262Q205 350 132 262Z" fill="#f0c04a" stroke="#4a3428" stroke-width="4"/>
+ <g fill="#f0c04a"><path d="M100 322l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z"/><path d="M310 322l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z"/></g>
+ <!-- 耳と顔 -->
+ <path d="M92 118C82 70 84 32 98 20C122 28 152 52 168 78Z" fill="#f2a24d" stroke="#4a3428" stroke-width="6"/><path d="M104 92C98 66 99 48 105 41C120 48 134 62 142 74Z" fill="#ffc9bd"/>
+ <path d="M318 118C328 70 326 32 312 20C288 28 258 52 242 78Z" fill="#54423a" stroke="#4a3428" stroke-width="6"/><path d="M306 92C312 66 311 48 305 41C290 48 276 62 268 74Z" fill="#ffc9bd"/>
+ <path d="M205 62C290 62 344 112 344 172C344 232 284 266 205 266C126 266 66 232 66 172C66 112 120 62 205 62Z" fill="#fffdf8"/>
+ <g clip-path="url(#hc)"><path d="M50 40L186 40C196 100 176 136 140 148C104 160 70 150 50 170Z" fill="#f2a24d"/><path d="M226 40L360 40L360 176C340 150 300 162 268 146C234 130 220 96 226 40Z" fill="#54423a"/></g>
+ <path d="M205 62C290 62 344 112 344 172C344 232 284 266 205 266C126 266 66 232 66 172C66 112 120 62 205 62Z" fill="none" stroke="#4a3428" stroke-width="6"/>
+ <!-- ターバン -->
+ <path d="M130 94C120 40 160 -12 205 -12C250 -12 290 40 280 94C236 74 174 74 130 94Z" fill="#7a51b5" stroke="#4a3428" stroke-width="6"/>
+ <path d="M140 60C168 40 188 22 200 -8M270 60C242 40 222 22 210 -8" fill="none" stroke="#5b3a8c" stroke-width="5"/>
+ <path d="M126 96C172 72 238 72 284 96L280 114C236 92 174 92 130 114Z" fill="#f0c04a" stroke="#4a3428" stroke-width="5"/>
+ <path d="M205 54L225 80L205 108L185 80Z" fill="#e2485f" stroke="#4a3428" stroke-width="5"/><path d="M205 64L215 79H195Z" fill="#ff9fae"/>
+ <!-- 目・口・ひげ -->
+ <g fill="#2b1f1a"><ellipse cx="146" cy="174" rx="21" ry="25"/><ellipse cx="264" cy="174" rx="21" ry="25" stroke="#fffdf8" stroke-width="4"/></g>
+ <g fill="#fff"><circle cx="153" cy="164" r="8"/><circle cx="271" cy="164" r="8"/><circle cx="140" cy="184" r="4"/><circle cx="258" cy="184" r="4"/></g>
+ <ellipse cx="112" cy="212" rx="20" ry="12" fill="#ffb3a3"/><ellipse cx="298" cy="212" rx="20" ry="12" fill="#ffb3a3"/>
+ <path d="M193 226Q205 232 217 226Q218 248 205 249Q192 248 193 226Z" fill="#b8433d" stroke="#4a3428" stroke-width="4"/>
+ <path d="M194 197h22l-11 12Z" fill="#e8756a" stroke="#4a3428" stroke-width="3"/>
+ <path d="M205 209v4M205 213q-3 12-16 12q-9 0-12-7M205 213q3 12 16 12q9 0 12-7" fill="none" stroke="#4a3428" stroke-width="5"/>
+ <path d="M92 190L44 182M92 203L42 206M318 190L366 182M318 203L368 206" stroke="#4a3428" stroke-width="4"/>
+ <!-- 水晶玉と手 -->
+ <path d="M146 418L264 418L278 444L132 444Z" fill="#f0c04a" stroke="#4a3428" stroke-width="5"/>
+ <circle cx="205" cy="358" r="66" fill="url(#ball)" stroke="#4a3428" stroke-width="6"/>
+ <path d="M205 328l8 21 22 2-17 14 5 22-18-12-18 12 5-22-17-14 22-2z" fill="#fff6c9"/>
+ <path d="M164 336Q172 314 190 307" fill="none" stroke="#fff" stroke-width="8"/>
+ <ellipse cx="130" cy="376" rx="27" ry="23" fill="#fffdf8" stroke="#4a3428" stroke-width="6"/><ellipse cx="280" cy="376" rx="27" ry="23" fill="#fffdf8" stroke="#4a3428" stroke-width="6"/>
+ <path d="M140 366q7 5 6 13M270 366q-7 5-6 13" fill="none" stroke="#4a3428" stroke-width="4"/>
+</svg>
