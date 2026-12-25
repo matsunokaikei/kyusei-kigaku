@@ -1,5 +1,6 @@
 :root { --accent:#2c7446; --ink:#1c2830; --sub:#55636c; --line:#c9d2d3; --bg:#e9eeee; --panel:#fff; color-scheme:light; }
 * { box-sizing:border-box; }
+[hidden] { display:none !important; }
 body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.8 "Hiragino Sans","Yu Gothic UI","Noto Sans JP",Meiryo,sans-serif; }
 h1,h2,h3,.starname,.board text.st { font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif; font-weight:600; }
 .top,main,footer { max-width:860px; margin:0 auto; padding:0 20px; }
@@ -25,9 +26,11 @@ button[type=submit]:hover { filter:brightness(1.12); }
 #star { margin-top:36px; outline:none; }
 .starname { font-size:clamp(42px,11vw,68px); line-height:1.15; color:var(--accent); margin:0 0 8px; }
 .starsub { font-weight:600; }
-.years { display:flex; gap:8px; margin-top:36px; border-bottom:2px solid var(--accent); }
-.years button { flex:1; max-width:240px; background:#d6dedf; border-radius:6px 6px 0 0; font-weight:600; padding:6px 10px; }
-.years button[aria-pressed=true] { background:var(--accent); color:#fff; }
+.tabs { position:sticky; top:0; z-index:2; display:flex; gap:6px; margin-top:36px; padding-top:8px; background:var(--bg); border-bottom:2px solid var(--accent); }
+.tabs button { flex:1; background:#d6dedf; border-radius:6px 6px 0 0; font-weight:600; line-height:1.4; padding:8px 4px; }
+.tabs small { display:block; font-size:13px; font-weight:400; }
+.tabs button[aria-pressed=true] { background:var(--accent); color:#fff; }
+#match h2 { margin-top:24px; }
 #year { background:var(--panel); padding:24px 20px; border-radius:0 0 6px 6px; }
 .yearhead { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,330px); gap:24px; align-items:center; }
 .board { width:100%; display:block; }

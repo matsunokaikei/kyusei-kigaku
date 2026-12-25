@@ -4,7 +4,7 @@
   const now = new Date();
   const TODAY = { y: now.getFullYear(), m: now.getMonth() + 1, d: now.getDate() };
   const today = Kyusei.kigakuDate(TODAY.y, TODAY.m, TODAY.d);
-  let me = null, shownYear = today.year;
+  let me = null, shownYear = today.year, view = 'now';
 
   // 和暦（年の途中で改元した年は両方を示す）
   function wareki(y) {
@@ -87,8 +87,6 @@
   function showYear() {
     const r = Kyusei.yearReading(me.honmei, shownYear), p = PALACES[r.palace];
     const a = Kyusei.setsuiri(shownYear, 2), b = Kyusei.setsuiri(shownYear + 1, 2);
-    $('years').innerHTML = [today.year, today.year + 1].map((y, i) =>
-      `<button type="button" data-year="${y}" aria-pressed="${y === shownYear}">${i ? '翌年' : '現在の年'} ${y}年</button>`).join('');
     $('year').innerHTML = `<div class="yearhead"><div><h3>${shownYear}年は「${p.theme}」の年</h3>${level(r)}
       <p>${p.year}</p>${warning(r, '年')}
       <p class="note">${p.name}（${p.dir}）に入る年です。期間は${shownYear}年2月${a.day}日から${shownYear + 1}年2月${b.day - 1}日まで。</p></div>${board(r)}</div>
@@ -101,6 +99,17 @@
         <div class="body"><p><b>${SCORE_LABEL[m.score]}。</b>${q.month}</p>${warning(m, '月')}
         <p>おすすめの行動：${q.tip}</p><p>吉方位：${dirs(m.lucky)}</p></div></details>`;
     }).join('');
+  }
+
+  // 見出し（現在の年・翌年・相性）の切り替え
+  function showView(v) {
+    view = v;
+    const tabs = [['now', '現在の年', `${today.year}年`], ['next', '翌年', `${today.year + 1}年`], ['match', '相性', '相手と比べる']];
+    $('tabs').innerHTML = tabs.map(([k, t, s]) =>
+      `<button type="button" data-view="${k}" aria-pressed="${k === view}">${t}<small>${s}</small></button>`).join('');
+    $('fortune').hidden = view === 'match';
+    $('match').hidden = view !== 'match';
+    if (view !== 'match') { shownYear = today.year + (view === 'next' ? 1 : 0); showYear(); }
   }
 
   function showMatch(you, name) {
@@ -118,19 +127,22 @@
     e.preventDefault();
     const p = readDate('self', $('error'));
     if (!p) return;
-    me = p; shownYear = today.year;
+    me = p;
     document.documentElement.style.setProperty('--accent', STARS[me.honmei].color);
-    showStar(); showYear();
+    showStar(); showView('now');
     $('matchResult').innerHTML = '';
     $('result').hidden = false;
     $('star').focus({ preventScroll: true });
     $('star').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   });
-  $('years').addEventListener('click', e => {
+  $('tabs').addEventListener('click', e => {
     const b = e.target.closest('button');
     if (!b) return;
-    shownYear = Number(b.dataset.year); showYear();
-    $('years').querySelector('[aria-pressed=true]').focus();
+    showView(b.dataset.view);
+    $('tabs').querySelector('[aria-pressed=true]').focus({ preventScroll: true });
+    // 下まで読んでいたときは、切り替えた内容の先頭に戻す
+    const top = $(view === 'match' ? 'match' : 'fortune').getBoundingClientRect().top;
+    if (top < 0) scrollBy(0, top - $('tabs').offsetHeight);
   });
   $('matchForm').addEventListener('submit', e => {
     e.preventDefault();
