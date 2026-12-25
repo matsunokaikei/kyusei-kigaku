@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>九星気学 年と月の運気・相性</title>
+<meta name="description" content="生年月日から本命星を調べ、今年と来年の運気、月ごとの運気、相手との相性を見られる九星気学アプリです。">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M10 1h12l9 9v12l-9 9H10l-9-9V10z' fill='%232c7446'/><text x='16' y='22' font-size='17' text-anchor='middle' fill='white'>九</text></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <h1>九星気学</h1>
+  <p>生年月日から、年と月の運気、相手との相性がわかります。</p>
+</header>
+<main>
+  <form id="form">
+    <fieldset id="self"><legend>あなたの生年月日</legend></fieldset>
+    <button type="submit">運気を見る</button>
+    <p class="error" id="error" role="alert"></p>
+  </form>
+  <div id="result" hidden>
+    <section id="star" tabindex="-1"></section>
+    <section id="fortune">
+      <div class="years" id="years" role="group" aria-label="見る年"></div>
+      <div id="year"></div>
+      <h2>月ごとの運気</h2>
+      <p class="note">月は1日ではなく「節入り」の日に切り替わります。月を押すと詳しく見られます。</p>
+      <div id="months"></div>
+    </section>
+    <section id="match">
+      <h2>相手との相性</h2>
+      <form id="matchForm">
+        <label class="name">相手の呼び名（なくてもかまいません）<input id="partnerName" maxlength="12" autocomplete="off"></label>
+        <fieldset id="partner"><legend>相手の生年月日</legend></fieldset>
+        <button type="submit">相性を見る</button>
+        <p class="error" id="matchError" role="alert"></p>
+      </form>
+      <div id="matchResult" aria-live="polite"></div>
+    </section>
+  </div>
+</main>
+<footer>
+  <p>入力した生年月日や呼び名は、保存も送信もされません。</p>
+  <p>運気の段階と相性の点数は、このアプリ独自の目安です。九星気学には流派による違いがあります。占いとしてお楽しみください。</p>
+</footer>
+<script src="kyusei.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
