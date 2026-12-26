@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>まつにゃんの九星気学</title>
-<meta name="description" content="生年月日から本命星を調べ、今年と来年の運気、月ごとの運気、相手との相性を見られる九星気学アプリです。">
+<meta name="description" content="生年月日から本命星を調べ、今年と来年の運気、月ごとの運気、相手との相性、おみくじを楽しめる九星気学アプリです。">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M10 1h12l9 9v12l-9 9H10l-9-9V10z' fill='%232c7446'/><text x='16' y='22' font-size='17' text-anchor='middle' fill='white'>九</text></svg>">
-<link rel="stylesheet" href="style.css?v=9">
+<link rel="stylesheet" href="style.css?v=10">
 </head>
 <body>
 <header class="top">
   <img src="matsunyan.svg" width="84" height="112" alt="水晶玉を持つ占い師姿のまつにゃん">
   <div>
     <h1>まつにゃんの九星気学</h1>
-    <p>生年月日から、年と月の運気、相手との相性がわかります。</p>
+    <p>生年月日から、年と月の運気、相手との相性がわかります。おみくじも引けます。</p>
   </div>
 </header>
 <main>
@@ -42,6 +42,14 @@
         <p class="error" id="matchError" role="alert"></p>
       </form>
       <div id="matchResult" aria-live="polite"></div>
+      <h2>まつにゃんのおみくじ</h2>
+      <div class="omikuji">
+        <p>知りたいことを思い浮かべて、ボタンを押してください。まつにゃんが代わりに引きます。</p>
+        <div id="omiScene"></div>
+        <p id="omiStatus" role="status"></p>
+        <button type="button" class="draw" id="omiDraw">おみくじを引く</button>
+        <div id="omiPaper" hidden></div>
+      </div>
     </section>
   </div>
 </main>
@@ -49,9 +57,10 @@
   <p>入力した生年月日や呼び名は、保存も送信もされません。</p>
   <p>運気の段階と相性の点数は、このアプリ独自の目安です。九星気学には流派による違いがあります。占いとしてお楽しみください。</p>
 </footer>
-<script src="kyusei.js?v=9"></script>
-<script src="data.js?v=9"></script>
-<script src="birthdays.js?v=9"></script>
-<script src="app.js?v=9"></script>
+<script src="kyusei.js?v=10"></script>
+<script src="data.js?v=10"></script>
+<script src="birthdays.js?v=10"></script>
+<script src="omikuji.js?v=10"></script>
+<script src="app.js?v=10"></script>
 </body>
 </html>

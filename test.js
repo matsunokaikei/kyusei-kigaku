@@ -50,6 +50,17 @@ for (let m = 1; m <= 12; m++) for (let d = 1; d <= new Date(2024, m, 0).getDate(
   assert.ok(list.every(p => p[0] && p[1] && p[2] > 0));
 }
 assert.strictEqual(Object.keys(B).length, 366);
+// おみくじ：18枚すべてに文がそろい、続けて同じ番号は出ず、出やすさが決めた割合になる
+const O = require('./omikuji.js');
+assert.strictEqual(O.OMIKUJI.length, 18);
+assert.ok(O.OMIKUJI.every(o => o.length === O.OMIKUJI_ITEMS.length + 3 && o.every(Boolean)));
+assert.strictEqual(Object.values(O.OMIKUJI_RATE).reduce((x, y) => x + y), 100);
+for (const [rank] of Object.entries(O.OMIKUJI_RATE)) assert.strictEqual(O.OMIKUJI.filter(o => o[0] === rank).length, 3, rank);
+for (let last = -1; last < 18; last++) for (let r = 0; r <= 1; r += 0.001) {
+  const n = O.drawOmikuji(last, () => r); assert.ok(n >= 0 && n < 18 && n !== last);
+}
+const hit = {}; for (let k = 0; k < 100000; k++) { const g = O.OMIKUJI[O.drawOmikuji(-1, () => (k + 0.5) / 100000)][0]; hit[g] = (hit[g] || 0) + 1; }
+for (const g in O.OMIKUJI_RATE) assert.ok(Math.abs(hit[g] / 1000 - O.OMIKUJI_RATE[g]) < 0.01, g);
 const close = [];
 for (let y = 1900; y <= 2060; y++) for (let m = 1; m <= 12; m++) { const s = K.setsuiri(y, m), t = s.hour * 60 + s.minute; if (t < 2 || t > 1437) close.push(`${y}/${m}/${s.day} ${s.hour}:${s.minute}`); }
 console.log('すべて合格。日付の境目に近い節入り:', close.join(', ') || 'なし');

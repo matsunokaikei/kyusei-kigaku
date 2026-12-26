@@ -19,8 +19,8 @@ select,input { border:1px solid #7d8a91; background:#fff; padding:0 10px; max-wi
 .name { display:block; font-weight:600; margin-bottom:16px; }
 .name input { display:block; width:100%; max-width:280px; margin-top:6px; font-weight:400; }
 button { cursor:pointer; border:0; }
-button[type=submit] { background:var(--accent); color:#fff; font-weight:600; padding:0 32px; }
-button[type=submit]:hover { filter:brightness(1.12); }
+button[type=submit],.draw { background:var(--accent); color:#fff; font-weight:600; padding:0 32px; }
+button[type=submit]:hover,.draw:hover { filter:brightness(1.12); }
 :focus-visible { outline:3px solid #e08a00; outline-offset:2px; }
 .error { color:#a3221a; margin:10px 0 0; } .error:empty { display:none; }
 .note { color:var(--sub); font-size:14px; }
@@ -61,7 +61,7 @@ footer { color:var(--sub); font-size:14px; padding-top:40px; padding-bottom:40px
 @media (max-width:640px) {
   fieldset { display:grid; grid-template-columns:1fr 1fr; gap:12px; } legend { font-size:18px; margin-bottom:10px; }
   select { width:100%; min-height:62px; font-size:20px; padding:0 12px; } fieldset select:first-of-type { grid-column:1 / -1; }
-  .name input { max-width:none; min-height:62px; font-size:20px; } button[type=submit] { width:100%; min-height:60px; font-size:19px; }
+  .name input { max-width:none; min-height:62px; font-size:20px; } button[type=submit],.draw { width:100%; min-height:60px; font-size:19px; }
   .top { gap:10px; padding-top:18px; } .top img { width:72px; height:96px; } .top p { font-size:14px; line-height:1.6; }
   summary { grid-template-columns:1fr auto; gap:2px 10px; } summary .span { grid-row:2; } summary .th { grid-row:2; grid-column:2; font-size:14px; }
   dl { grid-template-columns:5em 1fr; } #chart .mo { font-size:11px; }
@@ -74,3 +74,26 @@ footer { color:var(--sub); font-size:14px; padding-top:40px; padding-bottom:40px
 .famous li { background:var(--panel); border-radius:6px; padding:14px 16px; line-height:1.6; }
 .famous b { display:block; font-size:18px; } .famous span { display:block; color:var(--sub); font-size:14px; }
 @media (max-width:640px) { .famous { grid-template-columns:1fr; } }
+.tabs button[data-view=match] { flex:1.5; white-space:nowrap; } @media (max-width:400px) { .tabs button { font-size:15px; } }
+.omikuji { background:var(--panel); border-radius:6px; padding:20px 16px 24px; text-align:center; }
+#omiScene { max-width:300px; margin:0 auto; } #omiScene svg { display:block; width:100%; height:auto; }
+#omiStatus { min-height:1.8em; margin:6px 0 10px; font-size:18px; font-weight:600; }
+.draw[aria-disabled=true] { opacity:.55; cursor:default; }
+.o-shut,.o-spark { opacity:0; } .o-stick { transform:translateY(20px); }
+.shake .o-open { opacity:0; } .shake .o-shut,.out .o-spark { opacity:1; }
+.o-tube,.o-pawL,.o-pawR { transition:transform .45s ease-in-out; }
+.tilt .o-tube { transform:rotate(120deg); } .tilt .o-pawL { transform:translate(26px,28px); } .tilt .o-pawR { transform:translate(-22px,-60px); }
+.out .o-stick { transform:translateY(-76px); transition:transform .5s cubic-bezier(.3,1.5,.6,1); }
+.shake .o-shake { animation:o-shake .38s ease-in-out 5; } .shake .o-head { animation:o-sway .76s ease-in-out 2.5; }
+.out .o-head { animation:o-hop .5s ease-out 2; } .out .o-spark { animation:o-twinkle .6s ease-in-out 2; }
+@keyframes o-shake { 25% { transform:translate(-9px,-14px) rotate(-13deg); } 75% { transform:translate(9px,-14px) rotate(13deg); } }
+@keyframes o-sway { 25% { transform:rotate(-4deg); } 75% { transform:rotate(4deg); } }
+@keyframes o-hop { 40% { transform:translateY(-9px); } }
+@keyframes o-twinkle { 0%,100% { opacity:1; } 50% { opacity:.25; } }
+#omiPaper { max-width:460px; margin:22px auto 0; padding:22px 18px; background:#fffdf5; border:2px solid #c8453c; text-align:left; scroll-margin:96px 0 12px; transform-origin:top; animation:o-open .5s ease-out; }
+@keyframes o-open { from { transform:scaleY(.05); opacity:0; } }
+#omiPaper .no,#omiPaper .rank,#omiPaper .lead { text-align:center; } #omiPaper .no { margin:0; color:var(--sub); }
+#omiPaper .rank { font-size:56px; line-height:1.25; color:#b3332b; letter-spacing:.12em; text-indent:.12em; }
+#omiPaper dl { grid-template-columns:8em 1fr; } #omiPaper .word { margin:0; padding-top:12px; border-top:1px solid var(--line); } .word b { display:block; }
+@media (max-width:640px) { #omiPaper dl { grid-template-columns:5.7em 1fr; } }
+@media (prefers-reduced-motion:reduce) { .omikuji * { animation:none !important; transition:none !important; } }

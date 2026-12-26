@@ -124,10 +124,10 @@
     }).join('');
   }
 
-  // 見出し（現在の年・翌年・相性）の切り替え
+  // 見出し（現在の年・翌年・相性とおみくじ）の切り替え
   function showView(v) {
     view = v;
-    const tabs = [['now', '現在の年', `${TODAY.y}年`], ['next', '翌年', `${TODAY.y + 1}年`], ['match', '相性', '相手と比べる']];
+    const tabs = [['now', '現在の年', `${TODAY.y}年`], ['next', '翌年', `${TODAY.y + 1}年`], ['match', '相性・おみくじ', '比べる・引く']];
     $('tabs').innerHTML = tabs.map(([k, t, s]) =>
       `<button type="button" data-view="${k}" aria-pressed="${k === view}">${t}<small>${s}</small></button>`).join('');
     $('fortune').hidden = view === 'match';
@@ -144,6 +144,43 @@
       <dl><dt>星の関係</dt><dd>本命星どうしが「${t.name}」の関係</dd><dt>恋愛・家庭</dt><dd>${fill(t.love)}</dd><dt>仕事</dt><dd>${fill(t.work)}</dd><dt>仲よくするコツ</dt><dd>${fill(t.tip)}</dd></dl>${boundaryNote(you)}</div>`;
   }
 
+  // おみくじ：筒を振る → 傾ける → 棒が出る → 紙が開く
+  const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let omiLast = -1, omiTimers = [];
+  function resetOmikuji() {
+    omiTimers.forEach(clearTimeout); omiTimers = [];
+    $('omiScene').className = ''; $('omiStatus').textContent = '';
+    $('omiPaper').hidden = true; $('omiPaper').innerHTML = '';
+    $('omiDraw').textContent = 'おみくじを引く'; $('omiDraw').removeAttribute('aria-disabled');
+  }
+  function startOmikuji() {
+    if (omiTimers.length) return; // 引いている途中の二度押しは無視する
+    const n = omiLast = drawOmikuji(omiLast), scene = $('omiScene');
+    resetOmikuji();
+    $('omiDraw').setAttribute('aria-disabled', 'true');
+    $('omiStatus').textContent = 'カラカラ、カラカラ…';
+    scene.className = 'shake';
+    const box = scene.getBoundingClientRect(), head = $('tabs').offsetHeight + 8;
+    if (box.top < head || box.bottom > innerHeight) scrollBy({ top: box.top - head, behavior: calm() ? 'auto' : 'smooth' });
+    const t = calm() ? [200, 400, 900] : [1900, 2400, 3600];
+    omiTimers = [
+      setTimeout(() => { scene.className = 'tilt'; }, t[0]),
+      setTimeout(() => { scene.className = 'tilt out'; $('omiStatus').textContent = `第${n + 1}番が出たにゃ！`; }, t[1]),
+      setTimeout(() => {
+        omiTimers = [];
+        $('omiDraw').textContent = 'もう一度引く'; $('omiDraw').removeAttribute('aria-disabled');
+        const [rank, lead, ...rest] = OMIKUJI[n], word = rest.pop();
+        $('omiPaper').innerHTML = `<p class="no">第${n + 1}番</p><h3 class="rank">${rank}</h3><p class="lead">${lead}</p>
+          <dl>${rest.map((s, i) => `<dt>${OMIKUJI_ITEMS[i]}</dt><dd>${s}</dd>`).join('')}</dl>
+          <p class="word"><b>まつにゃんのひとこと</b>${word}</p>`;
+        $('omiPaper').hidden = false;
+        $('omiPaper').scrollIntoView({ block: 'nearest', behavior: calm() ? 'auto' : 'smooth' });
+      }, t[2]),
+    ];
+  }
+  $('omiScene').innerHTML = OMIKUJI_SVG;
+  $('omiDraw').addEventListener('click', startOmikuji);
+
   dateFields($('self'), 'self');
   dateFields($('partner'), 'partner');
   $('form').addEventListener('submit', e => {
@@ -154,7 +191,7 @@
     document.documentElement.style.setProperty('--accent', STARS[me.honmei].color);
     $('result').hidden = false;
     showStar(); showFamous(); showView('now');
-    $('matchResult').innerHTML = '';
+    $('matchResult').innerHTML = ''; resetOmikuji();
     $('star').focus({ preventScroll: true });
     $('star').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   });
